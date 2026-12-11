@@ -1,0 +1,31 @@
+{
+  "elementFilters": [
+    {
+      "selector": "ins.adsbygoogle",
+      "include": false,
+      "comment": "Empty Google AdSense placeholders rendered on every page"
+    },
+    {
+      "selector": "#support-coffee, #support-coffee *",
+      "include": false,
+      "comment": "Buy-us-a-coffee banner on every page"
+    }
+  ],
+  "viewFilters": [
+    {
+      "pattern": "https://www.buymeacoffee.com/*",
+      "include": false,
+      "comment": "External donation site, not part of the app under test"
+    },
+    {
+      "pattern": "https://istqb.expandtesting.com/*",
+      "include": false,
+      "comment": "Separate ISTQB mock exam site"
+    },
+    {
+      "pattern": "https://expandtesting.com/*",
+      "include": false,
+      "comment": "Company marketing site"
+    }
+  ]
+}

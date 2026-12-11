@@ -10,6 +10,7 @@
     "cy:open": "cypress open",
     "cy:run": "cypress run",
     "cy:run:chrome": "cypress run --browser chrome",
+    "cy:run:record": "cypress run --record",
     "cy:run:notes": "cypress run --spec \"cypress/e2e/notes/**/*.cy.ts\"",
     "cy:run:bmi": "cypress run --spec \"cypress/e2e/bmi/**/*.cy.ts\"",
     "cy:run:password": "cypress run --spec \"cypress/e2e/secure-password-checker/**/*.cy.ts\"",
