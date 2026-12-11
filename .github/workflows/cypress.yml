@@ -1,0 +1,26 @@
+name: Cypress E2E
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        spec: [notes, webpark, bmi, secure-password-checker, tracalorie, color-wheel, bookstore, cars]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24   # Cypress 16 needs Node 22, 24 or 26+
+      - uses: cypress-io/github-action@v7
+        with:
+          browser: chrome
+          spec: cypress/e2e/${{ matrix.spec }}/**/*.cy.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: screenshots-${{ matrix.spec }}
+          path: cypress/screenshots

@@ -1,0 +1,28 @@
+{
+  "name": "expandtesting-cypress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cypress 16 + TypeScript E2E suite for practice.expandtesting.com apps",
+  "engines": {
+    "node": "^22.0.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:chrome": "cypress run --browser chrome",
+    "cy:run:notes": "cypress run --spec \"cypress/e2e/notes/**/*.cy.ts\"",
+    "cy:run:webpark": "cypress run --spec \"cypress/e2e/webpark/**/*.cy.ts\"",
+    "cy:run:bmi": "cypress run --spec \"cypress/e2e/bmi/**/*.cy.ts\"",
+    "cy:run:password": "cypress run --spec \"cypress/e2e/secure-password-checker/**/*.cy.ts\"",
+    "cy:run:tracalorie": "cypress run --spec \"cypress/e2e/tracalorie/**/*.cy.ts\"",
+    "cy:run:colorwheel": "cypress run --spec \"cypress/e2e/color-wheel/**/*.cy.ts\"",
+    "cy:run:bookstore": "cypress run --spec \"cypress/e2e/bookstore/**/*.cy.ts\"",
+    "cy:run:cars": "cypress run --spec \"cypress/e2e/cars/**/*.cy.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "cypress": "16.5.1",
+    "typescript": "^5.6.0"
+  }
+}

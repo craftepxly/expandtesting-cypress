@@ -1,0 +1,6 @@
+[
+  { "name": "underweight", "gender": "Female", "age": 30, "height": 160, "weight": 45, "bmi": 17.6, "category": "thinness" },
+  { "name": "normal weight", "gender": "Female", "age": 30, "height": 165, "weight": 60, "bmi": 22.0, "category": "normal" },
+  { "name": "overweight", "gender": "Male", "age": 30, "height": 180, "weight": 90, "bmi": 27.8, "category": "overweight" },
+  { "name": "obese", "gender": "Male", "age": 30, "height": 175, "weight": 100, "bmi": 32.7, "category": "obes" }
+]
