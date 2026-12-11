@@ -47,7 +47,7 @@ describe('Tracalorie - meal & calorie tracker', () => {
     page.startEditing('Cake');
     page.deleteButton().click();
 
-    cy.contains('li', 'Cake').should('not.exist');
+    cy.contains('#item-list li', 'Cake').should('not.exist');
     page.expectTotal(200);
   });
 
@@ -64,7 +64,7 @@ describe('Tracalorie - meal & calorie tracker', () => {
   it('does not add a meal when the fields are empty', () => {
     page.addButton().click();
 
-    cy.contains('li', /\d+\s*Calories/i).should('not.exist');
+    cy.get('#item-list li').should('have.length', 0);
     page.expectTotal(0);
   });
 
@@ -74,8 +74,8 @@ describe('Tracalorie - meal & calorie tracker', () => {
 
     page.clearAll().click();
 
-    cy.contains('li', 'Eggs').should('not.exist');
-    cy.contains('li', 'Toast').should('not.exist');
+    cy.contains('#item-list li', 'Eggs').should('not.exist');
+    cy.contains('#item-list li', 'Toast').should('not.exist');
     page.expectTotal(0);
   });
 });

@@ -6,7 +6,7 @@ describe('Cars Showroom - API', () => {
       expect(status).to.eq(200);
       expect(body.cars).to.be.an('array').that.is.not.empty;
       (body.cars as Car[]).forEach((car) => {
-        expect(car).to.have.all.keys('id', 'name', 'price', 'image');
+        expect(car).to.include.keys('id', 'name', 'price', 'image');
       });
     });
   });

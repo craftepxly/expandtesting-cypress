@@ -1,14 +1,14 @@
 export const tracaloriePage = {
   visit: () => cy.visit('/tracalorie/'),
-  meal: () => cy.getByLabelText(/^\s*Meal\s*$/),
-  calories: () => cy.getByLabelText(/^\s*Calories\s*$/),
-  addButton: () => cy.contains('button, a, input[type="button"], input[type="submit"]', 'Add Meal'),
-  updateButton: () => cy.contains('button, a, input[type="button"], input[type="submit"]', 'Update Meal'),
-  deleteButton: () => cy.contains('button, a, input[type="button"], input[type="submit"]', 'Delete Meal'),
-  backButton: () => cy.contains('button, a, input, .back-btn', /Back/),
-  clearAll: () => cy.contains('a, button', 'Clear All'),
-  totalCalories: () => cy.contains(/Total Calories/i),
-  item: (name: string) => cy.contains('li', name),
+  meal: () => cy.get('#item-name'),
+  calories: () => cy.get('#item-calories'),
+  addButton: () => cy.get('.add-btn'),
+  updateButton: () => cy.get('.update-btn'),
+  deleteButton: () => cy.get('.delete-btn'),
+  backButton: () => cy.get('.back-btn'),
+  clearAll: () => cy.contains('a.clear-btn', 'Clear All'),
+  totalCalories: () => cy.get('.total-calories'),
+  item: (name: string) => cy.contains('#item-list li', name),
 
   addMeal(name: string, calories: number) {
     this.meal().clear().type(name);
@@ -21,8 +21,6 @@ export const tracaloriePage = {
   },
 
   expectTotal(total: number) {
-    this.totalCalories()
-      .invoke('text')
-      .should('match', new RegExp(`Total Calories:?\\s*${total}\\b`, 'i'));
+    this.totalCalories().invoke('text').should('match', new RegExp(`^\\s*${total}\\s*$`));
   },
 };

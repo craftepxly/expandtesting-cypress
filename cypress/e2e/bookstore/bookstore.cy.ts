@@ -90,6 +90,6 @@ describe('Bookstore - sign in', () => {
     signIn.submit().click();
 
     cy.location('pathname').should('include', '/bookstore/user/signin');
-    page.signInLink().should('exist');
+    signIn.password().should('be.visible');
   });
 });
